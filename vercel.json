@@ -1,0 +1,7 @@
+{
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/:slug", "destination": "/index.html" },
+    { "source": "/:slug/edit", "destination": "/index.html" }
+  ]
+}
