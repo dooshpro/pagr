@@ -145,7 +145,7 @@ if (!settings.uploadPreset) {
 
   try {
     result = await response.json();
-  } catch {d
+  } catch {
     throw new Error('invalid response.');
   }
 
@@ -206,4 +206,11 @@ function enableImagePaste(editor, statusEl) {
 enableImagePaste(
   editContent, 
   document.getElementById('edit-upload-status')
+);
+
+setupMarkdownPreview(
+  editContent, 
+  document.getElementById('edit-write-link'), 
+  document.getElementById('edit-preview-link'), 
+  document.getElementById('edit-preview')
 );

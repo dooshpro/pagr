@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,17 +8,27 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
   <h1><a href="/">pagr</a></h1>
   <p>pages for the people.</p>
-  <noscript><p>pagr needs javascript to work.</p></noscript>
+  <noscript>
+    <p>pagr needs javascript to work.</p>
+  </noscript>
 
   <div id="create-view">
     <h2>create a page</h2>
     <form id="create-form">
-      <label for="content">content</label><br>
+      <label for="content">content</label>
+
+      <p class="editor-mode">
+        <a href="#" id="create-write-link" aria-current="page">write</a>
+        <a href="#" id="create-preview-link">preview</a>
+      </p>
+
       <textarea id="content" rows="12" maxlength="50000" required
-  placeholder="# heading&#10;write here&#10;**bold**&#10;[link](https://link.com)&#10;![img](https://cat.png)&#10;lists with - or numbers."></textarea>
+        placeholder="# heading&#10;write here&#10;**bold**&#10;[link](https://link.com)&#10;![img](https://cat.png)&#10;lists with - or numbers."></textarea>
+      <div id="create-preview" class="markdown-preview" hidden></div>
       <p>
         <span id="create-upload-status" class="upload-status" aria-live="polite"></span>
       </p>
@@ -39,7 +50,8 @@
 
       <h2>your edit code</h2>
       <p><input id="result-secret" size="48" readonly> <button id="copy-btn" type="button">copy</button></p>
-      <p>save it somewhere safe. this is the only time you will see it. if you lose it nobody can reset it, there is no server to ask.</p>
+      <p>save it somewhere safe. this is the only time you will see it. if you lose it nobody can reset it, there is no
+        server to ask.</p>
       <button id="again-btn" type="button">make another</button>
     </div>
   </div>
@@ -56,8 +68,13 @@
     <h2>edit page</h2>
     <p id="edit-status"></p>
     <form id="edit-form" hidden>
-      <label for="edit-content">content</label><br>
+      <label for="edit-content">content</label>
+      <p class="editor-mode">
+        <a href="#" id="edit-write-link" aria-current="page">write</a>
+        <a href="#" id="edit-preview-link">preview</a>
+      </p>
       <textarea id="edit-content" rows="12" maxlength="50000"></textarea>
+      <div id="edit-preview" class="markdown-preview" hidden></div>
       <p>
         <span id="edit-upload-status" class="upload-status" aria-live="polite"></span>
       </p>
@@ -83,4 +100,5 @@
   <script src="/edit.js"></script>
   <script src="/app.js"></script>
 </body>
+
 </html>

@@ -30,3 +30,47 @@ textarea {
 .upload-status[data-state="error"] {
   color: #c62828;
 }
+
+.editor-mode {
+  display: flex; 
+  gap: 16px;
+  margin: 8px 0; 
+}
+
+.editor-mode a {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.55;
+}
+
+.editor-mode a[aria-current="page"] {
+  opacity: 1; 
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.markdown-preview {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 250px;
+  padding: 12px; 
+  border: 1px solid #ccc;
+  border-radius: 4px; 
+  overflow-wrap: anywhere;
+}
+
+.markdown-preview img {
+  max-width: 100%;
+  height: auto;
+}
+
+.markdown-preview pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown-preview table {
+  display: block; 
+  max-width: 100%;
+  overflow-x: auto;
+}

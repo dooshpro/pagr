@@ -7,6 +7,11 @@ const saveBtn = document.getElementById('save-btn');
 const statusEl = document.getElementById('status');
 const resultBox = document.getElementById('result');
 enableImagePaste(contentEl, document.getElementById('create-upload-status'));
+setupMarkdownPreview(
+    contentEl, 
+    document.getElementById('create-write-link'), 
+    document.getElementById('create-preview-link'), 
+    document.getElementById('create-preview'));
 const resultLink = document.getElementById('result-link');
 const secretEl = document.getElementById('result-secret');
 const copyBtn = document.getElementById('copy-btn');

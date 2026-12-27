@@ -24,6 +24,35 @@ function renderInto(el, md) {
   });
 }
 
+function setupMarkdownPreview(editor, writeLink, previewLink, previewEl) {
+  if (!editor || !writeLink || !previewLink || !previewEl) return; 
+  const OGRequired = editor.required;
+  function showWrite() {
+    editor.hidden = false;
+    previewEl.hidden = true; 
+    editor.required = OGRequired; 
+    writeLink.setAttribute('aria-current', 'page');
+    previewLink.removeAttribute('aria-current');
+  }
+  function showPreview() {
+    renderInto(previewEl, editor.value);
+    editor.hidden = true;
+    previewEl.hidden = false;
+    editor.required = false;
+    previewLink.setAttribute('aria-current', 'page'); 
+    writeLink.removeAttribute('aria-current');
+  }
+  writeLink.addEventListener('click', (event) => {
+    event.preventDefault();
+    showWrite();
+  });
+  previewLink.addEventListener('click', (event) => {
+    event.preventDefault();
+    showPreview();
+  });
+  showWrite();
+}
+
 function getTitle(md, slug) {
   const first = md.split('\n').find(l => l.trim()) || '';
   const title = first
