@@ -19,6 +19,9 @@
       <textarea id="content" rows="12" maxlength="50000" required
   placeholder="# heading&#10;write here&#10;**bold**&#10;[link](https://link.com)&#10;![img](https://cat.png)&#10;lists with - or numbers."></textarea>
       <p>
+        <span id="create-upload-status" class="upload-status" aria-live="polite"></span>
+      </p>
+      <p>
         <label for="custom-slug">custom address</label><br>
         <input id="custom-slug" maxlength="32" placeholder="cool-webpage">
         <span id="slug-hint"></span><br>
@@ -55,6 +58,9 @@
     <form id="edit-form" hidden>
       <label for="edit-content">content</label><br>
       <textarea id="edit-content" rows="12" maxlength="50000"></textarea>
+      <p>
+        <span id="edit-upload-status" class="upload-status" aria-live="polite"></span>
+      </p>
       <p>
         <label for="edit-secret">edit code</label><br>
         <input id="edit-secret" size="48">

@@ -7,4 +7,15 @@ const CONFIG = {
     content: 'entry.996741776',
     proof: 'entry.1592644970',
   },
+
+  cloudinary: {
+  cloudName: 'fquccgq8',
+  uploadPreset: 'pagrrr',
+  maxImageBytes: 5 * 1024 * 1024,
+  allowedImageTypes: [
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+    'image/gif',
+  ],},
 };

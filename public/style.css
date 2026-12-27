@@ -21,3 +21,12 @@ textarea {
 #page-content pre {
   overflow: auto;
 }
+
+.upload-status {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.upload-status[data-state="error"] {
+  color: #c62828;
+}

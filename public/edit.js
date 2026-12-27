@@ -100,3 +100,110 @@ editForm.addEventListener('submit', (e) => {
 editDeleteBtn.addEventListener('click', () => {
   if (confirm('delete this page for good?')) change('delete');
 });
+
+function setImageUploadStatus(statusEl, message, isError = false) {
+  if (!statusEl) return; 
+  statusEl.textContent = message; 
+  statusEl.dataset.state = isError ? 'error' : 'normal'; 
+}
+
+async function uploadPastedImage(file) {
+  const settings = CONFIG.cloudinary;
+
+if (!settings || !settings.cloudName) {
+  throw new Error('cloudname misisng.');
+}
+
+if (!settings.uploadPreset) {
+  throw new Error('upload preset missing.');
+}
+
+  if (!settings.allowedImageTypes.includes(file.type)) {
+    throw new Error('use jpeg, png, webp or gif.');
+  }
+
+  if (file.size > settings.maxImageBytes) {
+    throw new Error('max img size is 5mb.');
+  }
+
+  if (file.size === 0) {
+    throw new Error('empty img.');
+  }
+
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', settings.uploadPreset);
+
+  const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(settings.cloudName)}/image/upload`;
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    body: formData,
+  });
+
+  let result;
+
+  try {
+    result = await response.json();
+  } catch {d
+    throw new Error('invalid response.');
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      result.error?.message || `upload failed (${response.status}).`
+    );
+  }
+
+  if (!result.secure_url) {
+    throw new Error('sv didnt return img url.');
+  }
+
+  return result.secure_url;
+}
+
+
+function insertAtCursor(editor, text) {
+  const start = editor.selectionStart ?? editor.value.length;
+  const end = editor.selectionEnd ?? start; 
+  editor.setRangeText(text, start, end, 'end'); 
+  editor.dispatchEvent(new Event('input', {bubbles: true})); 
+  editor.focus();
+}
+
+function enableImagePaste(editor, statusEl) {
+  if (!editor) return; 
+  editor.addEventListener('paste', async (event) => {
+    const items = Array.from(event.clipboardData?.items || []); 
+    const imageFiles = items
+      .filter(item => item.kind === 'file' && item.type.startsWith('image/'))
+      .map(item => item.getAsFile())
+      .filter(Boolean);
+
+      if (!imageFiles.length) return;
+      event.preventDefault(); 
+      for (const file of imageFiles) {
+        setImageUploadStatus(statusEl, 'uploading img...'); 
+        try {
+          const imageUrl = await uploadPastedImage(file); 
+          insertAtCursor(
+            editor, 
+            `![image](${imageUrl})`
+          ); 
+          setImageUploadStatus(statusEl, 'image uploaded'); 
+        } catch (error) {
+          console.error('img upload failed', error);
+          setImageUploadStatus(
+            statusEl, 
+            error.message || 'img upload failed', 
+            true
+          ); 
+        }
+      }
+  }); 
+}
+
+enableImagePaste(
+  editContent, 
+  document.getElementById('edit-upload-status')
+);
