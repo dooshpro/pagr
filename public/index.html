@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>pagr</title>
-  <link rel="icon" href="data:,">
+  <link id="page-favicon-link" rel="icon" href="data:,">
   <link rel="stylesheet" href="/style.css">
 </head>
 
@@ -19,6 +19,14 @@
   <div id="create-view">
     <h2>create a page</h2>
     <form id="create-form">
+      <p>
+        <label for="page-title">page title</label><br>
+        <input id="page-title" maxlength="100" placeholder="my cool page">
+      </p>
+      <p>
+        <label for="page-favicon">favicon url</label><br>
+        <input id="page-favicon" type="url" maxlength="2048" placeholder="https://coolweb.com/icon.png">
+      </p>
       <label for="content">content</label>
 
       <p class="editor-mode">
@@ -68,6 +76,14 @@
     <h2>edit page</h2>
     <p id="edit-status"></p>
     <form id="edit-form" hidden>
+      <p>
+        <label for="edit-page-title">page title</label><br>
+        <input id="edit-page-title" maxlength="100" placeholder="my cool page">
+      </p>
+      <p>
+        <label for="edit-page-favicon">favicon url</label><br>
+        <input id="edit-page-favicon" type="url" maxlength="2048" placeholder="https://coolweb.com/icon.png">
+      </p>
       <label for="edit-content">content</label>
       <p class="editor-mode">
         <a href="#" id="edit-write-link" aria-current="page">write</a>

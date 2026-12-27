@@ -1,6 +1,8 @@
 const createView = document.getElementById('create-view');
 const form = document.getElementById('create-form');
 const contentEl = document.getElementById('content');
+const titleEl = document.getElementById('page-title');
+const faviconEl = document.getElementById('page-favicon');
 const customEl = document.getElementById('custom-slug');
 const slugHint = document.getElementById('slug-hint');
 const saveBtn = document.getElementById('save-btn');
@@ -81,7 +83,13 @@ form.addEventListener('submit', async (e) => {
     }
 
     keys = await makeKeys();
-    await postRow(slug, content, `p1:${keys.pub}`);
+    const pageData = packPageData(
+      content, 
+      titleEl.value.trim(), 
+      faviconEl.value.trim()
+    );
+
+    await postRow(slug, pageData, `p1:${keys.pub}`);
 
     if (wanted) {
       statusEl.textContent = 'making sure its yours...';
@@ -123,6 +131,8 @@ copyBtn.addEventListener('click', async () => {
 
 document.getElementById('again-btn').addEventListener('click', () => {
   contentEl.value = '';
+  titleEl.value = '';
+  faviconEl.value = '';
   customEl.value = '';
   slugHint.textContent = '';
   secretEl.value = '';

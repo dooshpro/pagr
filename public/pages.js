@@ -1,6 +1,30 @@
 const SLUG_RE = /^[a-z0-9-]{1,32}$/;
 const RESERVED = ['admin', 'about', 'help', 'edit', 'new', 'api', 'index', '404', 'slug', 'content', 'proof']; //txti knowledge ball
+const PAGE_DATA_PREFIX = 'pagr1:';
 
+function packPageData(content, title, favicon) {
+  return PAGE_DATA_PREFIX + JSON.stringify({
+    content, 
+    title, 
+    favicon
+  });
+}
+
+function unpackPageData(raw) {
+  if (!raw.startsWith(PAGE_DATA_PREFIX)) {
+    return { content: raw, title: '', favicon: '' };
+  }
+  try {
+    const data = JSON.parse(raw.slice(PAGE_DATA_PREFIX.length)); 
+    return {
+      content: typeof data.content === 'string' ? data.content : '',
+      title: typeof data.title === 'string' ? data.title : '', 
+      favicon: typeof data.favicon === 'string' ? data.favicon : ''
+    };
+  } catch {
+    return { content: raw, title: '', favicon: '' };
+  }
+}
 function slugProblem(slug) {
   if (!/^[a-z0-9-]{3,32}$/.test(slug)) return 'use 3 to 32 letters, numbers or dashes.';
   if (slug.startsWith('-') || slug.endsWith('-')) return 'cant start or end with a dash.';
@@ -57,7 +81,15 @@ async function buildPage(slug, rows) {
 
   const first = rows[base];
   const pub = first[3] ? first[3].slice(3) : null;
-  const page = { slug, content: first[2], version: 0, pub, deleted: false };
+  const data = unpackPageData(first[2]); 
+  const page = { 
+    slug, 
+    content: data.content,
+    title: data.title, 
+    favicon: data.favicon, 
+    version: 0, 
+    pub, 
+    deleted: false };
   if (!pub) return page;
 
   for (const r of rows.slice(base + 1)) {
@@ -82,7 +114,10 @@ async function buildPage(slug, rows) {
       page.content = '';
       break;
     }
-    page.content = clean(r[2]);
+    const data = unpackPageData(clean(r[2])); 
+    page.content = data.content; 
+    page.title = data.title; 
+    page.favicon = data.favicon; 
   }
   return page;
 }

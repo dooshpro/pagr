@@ -63,7 +63,24 @@ function getTitle(md, slug) {
   return title.slice(0, 60) || slug;
 }
 
+function setPageMeta(page, slug) {
+  document.title = page.title || getTitle(page.content, slug); 
+  const favicon = document.getElementById('page-favicon-link'); 
+  if (!favicon) return; 
+  try { 
+    const url = new URL(page.favicon); 
+    if (url.protocol === 'https:' || url.protocol === 'http:') {
+      favicon.href = url.href; 
+    } else {
+      favicon.href = 'data:,';
+    }
+  } catch {
+    favicon.href = 'data:,';
+  }
+}
+
 function showNotFound(slug) {
+  document.getElementById('page-favicon-link').href = 'data:,';
   document.title = 'not found';
   pageStatus.textContent = 'page not found.';
   if (!slugProblem(slug)) {
@@ -80,11 +97,12 @@ function draw(slug, page) {
     editLink.hidden = true;
     pageStatus.textContent = 'this page was deleted by its owner.';
     document.title = 'deleted';
+    document.getElementById('page-favicon-link').href = 'data:,';
     return;
   }
   pageStatus.textContent = '';
   renderInto(pageContent, page.content);
-  document.title = getTitle(page.content, slug);
+  setPageMeta(page, slug);
   if (page.pub) {
     editLink.href = `/${slug}/edit`;
     editLink.hidden = false;

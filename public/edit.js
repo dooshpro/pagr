@@ -43,6 +43,8 @@ async function showEdit(slug) {
   }
 
   editContent.value = page.content;
+  document.getElementById('edit-page-title').value = page.title || '';
+  document.getElementById('edit-page-favicon').value = page.favicon || ''; 
   editSecret.value = getSecret(slug) || '';
   editStatus.textContent = '';
   editForm.hidden = false;
@@ -50,7 +52,13 @@ async function showEdit(slug) {
 
 async function change(action) {
   const secret = editSecret.value.trim();
-  const content = action === 'edit' ? editContent.value.trim() : 'deleted';
+  const content = action === 'edit' 
+    ? packPageData(
+        editContent.value.trim(), 
+        document.getElementById('edit-page-title').value.trim(), 
+        document.getElementById('edit-page-favicon').value.trim()
+    )
+  : 'deleted';  
   if (!secret || !content) {
     editStatus.textContent = 'content and edit code are both needed.';
     return;
