@@ -16,6 +16,7 @@ a website like txti where u can create simple web pages fast. it uses google for
 - the page has markdown. its rendered with marked and cleaned with dompurify every time they are shown
 - nothing is ever deleted from the sheet, edits and deletes are just more rows.
 - last version of each page is kept in `localstorage` (max 20) and shown first while the sheet is checked in the background
+- unfinished create forms are saved in that browser's localstorage; saving the page clears the draft
 
 ## ownership
 on create the browser makes an ecdsa p-256 keypair. pubilc key goes in the `proof` column, the private part is edit code (shown once, kept in `localstorage`).

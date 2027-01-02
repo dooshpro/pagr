@@ -37,3 +37,9 @@ used base64url helpers.
 
 earlier tried `elliptic` (which gives DER signatures)
 then changed to WebCrypto (gives raw 64byte r+s)
+
+## smolly update:
+
+drafts live in localstorage now. 
+the browser remembers what u were writing. 
+it still doesnt tell google. 

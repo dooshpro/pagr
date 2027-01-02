@@ -7,6 +7,7 @@ const customEl = document.getElementById('custom-slug');
 const slugHint = document.getElementById('slug-hint');
 const saveBtn = document.getElementById('save-btn');
 const statusEl = document.getElementById('status');
+const draftStatus = document.getElementById('draft-status');
 const resultBox = document.getElementById('result');
 enableImagePaste(contentEl, document.getElementById('create-upload-status'));
 setupMarkdownPreview(
@@ -17,6 +18,60 @@ setupMarkdownPreview(
 const resultLink = document.getElementById('result-link');
 const secretEl = document.getElementById('result-secret');
 const copyBtn = document.getElementById('copy-btn');
+
+const DRAFT_KEY = 'pagr-create-draft'; 
+function saveDraft() {
+  const draft = { 
+    content: contentEl.value, 
+    title: titleEl.value, 
+    favicon: faviconEl.value, 
+    slug: customEl.value,
+  };
+
+  if (!draft.content && !draft.title && !draft.favicon && !draft.slug) {
+    clearDraft(); 
+    return;
+  }
+
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    draftStatus.textContent = 'draft saved';
+  } catch (err) {
+    draftStatus.textContent = 'couldnt save draft';
+  }
+}
+
+function restoreDraft() {
+  try {
+    const saved = localStorage.getItem(DRAFT_KEY);
+    if (!saved) return; 
+    const draft = JSON.parse(saved);
+    if (!draft || typeof draft !== 'object') return;
+
+    contentEl.value = typeof draft.content === 'string' ? draft.content : '';
+    titleEl.value = typeof draft.title === 'string' ? draft.title : '';
+    faviconEl.value = typeof draft.favicon === 'string' ? draft.favicon : '';
+    customEl.value = typeof draft.slug === 'string' ? draft.slug : '';
+
+    if (contentEl.value || titleEl.value || faviconEl.value || customEl.value) {
+      draftStatus.textContent = 'draft restored'; 
+      if (customEl.value) customEl.dispatchEvent(new Event('change'));
+    }
+  } catch (err) {
+    draftStatus.textContent = 'couldnt load draft.'; 
+  }
+} 
+
+function clearDraft() {
+  try {
+    localStorage.removeItem(DRAFT_KEY);
+  } catch (err) {}
+  draftStatus.textContent = '';
+}
+
+[contentEl, titleEl, faviconEl, customEl].forEach(el => {
+  el.addEventListener('input', saveDraft);
+});
 
 const ALPHABET = 'abcdefghijkmnpqrstuvwxyz23456789'; // no l/o/0/1, they look alike (ik skill issue :P)
 
@@ -108,6 +163,7 @@ form.addEventListener('submit', async (e) => {
   }
 
   statusEl.textContent = '';
+  clearDraft();
   rememberSecret(slug, keys.secret);
   sessionStorage.setItem('just-saved', slug);
   const address = `${location.origin}/${slug}`;
@@ -134,6 +190,7 @@ document.getElementById('again-btn').addEventListener('click', () => {
   titleEl.value = '';
   faviconEl.value = '';
   customEl.value = '';
+  clearDraft();
   slugHint.textContent = '';
   secretEl.value = '';
   copyBtn.textContent = 'copy';
@@ -155,7 +212,11 @@ if (parts[0] && parts[0] !== 'index.html') {
 } else if (params.get('edit')) {
   createView.hidden = true;
   showEdit(params.get('edit'));
-} else if (params.get('new')) {
+} else {
+  restoreDraft();
+  if (params.get('new')) {
   customEl.value = params.get('new').toLowerCase().slice(0, 32);
+  customEl.dispatchEvent(new Event('input'));
   customEl.dispatchEvent(new Event('change'));
+  }
 }
